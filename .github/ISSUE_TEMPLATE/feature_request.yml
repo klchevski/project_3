@@ -1,0 +1,54 @@
+name: Запрос новой фичи
+description: Предложить идею или улучшение функциональности
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Есть отличная идея для проекта? Опишите её как можно подробнее!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Связана ли эта фича с какой-либо проблемой?
+      description: Четкое описание проблемы. Например: Меня раздражает, когда...»
+      placeholder: Сейчас при экспорте отчета приходится вручную удалять пустые строки...
+    validations:
+      required: false
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Опишите желаемое решение
+      description: Четкое описание того, что вы хотите реализовать.
+      placeholder: Добавить галочку «Исключить пустые строки» в окне экспорта.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативные варианты
+      description: Опишите любые альтернативные решения или функции, которые вы рассматривали.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Насколько важна эта функция для вас?
+      options:
+        - Приятное улучшение (Nice to have)
+        - Важно для комфортной работы
+        - Критически необходимо (блокирует работу)
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Дополнительная информация
+      options:
+        - label: Я проверил(а), что подобное предложение ещё не создано в Issues
+          required: true
