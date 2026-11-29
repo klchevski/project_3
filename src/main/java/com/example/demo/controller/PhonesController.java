@@ -80,4 +80,9 @@ public class PhonesController {
     Integer totalPhonePrice() {
         return phonesService.totalPhonePrice();
     }
+
+    @GetMapping("phones/averagePrice")
+    Integer averagePrice() {
+        return phonesService.getAveragePrice();
+    }
 }

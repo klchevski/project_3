@@ -31,4 +31,6 @@ public interface PhonesService {
     List<Phones> minMaxReverse();
 
     Integer totalPhonePrice();
+
+    Integer getAveragePrice();
 }

@@ -233,5 +233,10 @@ public class PhonesServiceImpl implements PhonesService {
         return total;
     }
 
+    @Override
+    public Integer getAveragePrice() {
+        
+    }
+
 
 }
