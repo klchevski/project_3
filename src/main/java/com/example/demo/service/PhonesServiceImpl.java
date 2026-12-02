@@ -233,5 +233,17 @@ public class PhonesServiceImpl implements PhonesService {
         return total;
     }
 
+    @Override
+    public Integer getAveragePrice() {
+        List<Phones> allPhones = phonesRepository.findAll();
+        int total = 0;
+
+        for (Phones phone : allPhones) {
+            total += phone.getPrice();
+        }
+
+        return total / allPhones.size();
+    }
+
 
 }
