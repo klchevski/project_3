@@ -88,6 +88,6 @@ public class PhonesController {
 
     @GetMapping("phones/totalMinMax")
     Integer totalMinMax() {
-        return phonesService.totalPhonePrice();
+        return phonesService.getTotalMinMax();
     }
 }
