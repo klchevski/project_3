@@ -33,4 +33,6 @@ public interface PhonesService {
     Integer totalPhonePrice();
 
     Integer getAveragePrice();
+
+    Integer getTotalMinMax();
 }

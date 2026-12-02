@@ -245,5 +245,10 @@ public class PhonesServiceImpl implements PhonesService {
         return total / allPhones.size();
     }
 
+    @Override
+    public Integer getTotalMinMax() {
+        return null;
+    }
+
 
 }
