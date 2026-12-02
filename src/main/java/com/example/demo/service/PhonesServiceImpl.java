@@ -245,5 +245,24 @@ public class PhonesServiceImpl implements PhonesService {
         return total / allPhones.size();
     }
 
+    @Override
+    public Integer getTotalMinMax() {
+        List<Phones> allPhones = phonesRepository.findAll();
+
+        int min = allPhones.get(0).getPrice();
+        int max = 0;
+
+        for (Phones phone : allPhones) {
+            if (phone.getPrice() < min) {
+                min = phone.getPrice();
+            }
+
+            if (phone.getPrice() > max) {
+                max = phone.getPrice();
+            }
+        }
+     
+        return min + max;
+    }
 
 }
