@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PhonesServiceImpl implements PhonesService {
@@ -261,8 +262,20 @@ public class PhonesServiceImpl implements PhonesService {
                 max = phone.getPrice();
             }
         }
-     
+
         return min + max;
+    }
+
+    @Override
+    public Phones findByIdChangePrice(int id, int price) {
+        Optional<Phones> found = phonesRepository.findById((long) id);
+        if (found.isEmpty()) {
+            throw new PhonesNotFoundException("Phone not found by id " + id);
+        }
+
+        found.get().setPrice(price);
+
+        return found.get();
     }
 
 }

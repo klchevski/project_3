@@ -35,4 +35,6 @@ public interface PhonesService {
     Integer getAveragePrice();
 
     Integer getTotalMinMax();
+
+    Phones findByIdChangePrice(int id, int price);
 }

@@ -90,4 +90,9 @@ public class PhonesController {
     Integer totalMinMax() {
         return phonesService.getTotalMinMax();
     }
+
+    @GetMapping("phones/findIdChangePrice")
+    Phones findByIdChangePrice(@RequestParam("id") int id, @RequestParam("price") int price) {
+        return phonesService.findByIdChangePrice(id, price);
+    }
 }
