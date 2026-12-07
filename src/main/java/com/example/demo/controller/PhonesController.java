@@ -92,7 +92,7 @@ public class PhonesController {
     }
 
     @GetMapping("phones/findIdChangePrice")
-    Phones findByIdChangePrice(@RequestParam ("id") int id) {
-        return phonesService.findByIdChangePrice(id);
+    Phones findByIdChangePrice(@RequestParam("id") int id, @RequestParam("price") int price) {
+        return phonesService.findByIdChangePrice(id, price);
     }
 }

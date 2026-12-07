@@ -36,5 +36,5 @@ public interface PhonesService {
 
     Integer getTotalMinMax();
 
-    Phones findByIdChangePrice(int id);
+    Phones findByIdChangePrice(int id, int price);
 }

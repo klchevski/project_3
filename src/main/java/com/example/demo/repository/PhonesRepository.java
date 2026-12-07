@@ -9,4 +9,4 @@ import java.util.List;
 @Repository
 public interface PhonesRepository extends CrudRepository<Phones, Long>{
         List<Phones> findAll();
-        }
+}
