@@ -85,4 +85,9 @@ public class PhonesController {
     Integer averagePrice() {
         return phonesService.getAveragePrice();
     }
+
+    @GetMapping("phones/totalMinMax")
+    Integer totalMinMax() {
+        return phonesService.getTotalMinMax();
+    }
 }
