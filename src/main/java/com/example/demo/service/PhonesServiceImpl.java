@@ -265,4 +265,9 @@ public class PhonesServiceImpl implements PhonesService {
         return min + max;
     }
 
+    @Override
+    public Phones findByIdChangePrice(int id) {
+        return null;
+    }
+
 }
