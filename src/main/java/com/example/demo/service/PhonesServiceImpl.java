@@ -268,11 +268,18 @@ public class PhonesServiceImpl implements PhonesService {
 
     @Override
     public Phones findByIdChangePrice(int id, int price) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Id is not be negative or zero");
+        }
+        if (price < 0) {
+            throw new IllegalArgumentException("The price cannot have a negative value");
+        }
+
         Optional<Phones> found = phonesRepository.findById((long) id);
+
         if (found.isEmpty()) {
             throw new PhonesNotFoundException("Phone not found by id " + id);
         }
-
         found.get().setPrice(price);
 
         return found.get();
