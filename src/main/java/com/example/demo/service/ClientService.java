@@ -1,4 +1,8 @@
 package com.example.demo.service;
 
-public interface ClientService  {
+import com.example.demo.model.Client;
+
+public interface ClientService {
+
+    Client saveClient(Client client);
 }

@@ -29,16 +29,17 @@ public class Client {
         return id;
     }
 
-    public int getBalance() {
-        return balance;
+
+    public String getName() {
+        return name;
     }
 
     public String getLastName() {
         return lastName;
     }
 
-    public String getName() {
-        return name;
+    public int getBalance() {
+        return balance;
     }
 
     public void setId(Long id) {
