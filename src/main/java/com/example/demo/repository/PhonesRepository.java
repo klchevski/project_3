@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface PhonesRepository extends CrudRepository<Phones, Long>{
-        List<Phones> findAll();
+public interface PhonesRepository extends CrudRepository<Phones, Long> {
+    List<Phones> findAll();
 }
