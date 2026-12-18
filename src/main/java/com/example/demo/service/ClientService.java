@@ -11,4 +11,6 @@ public interface ClientService {
     Client findById(Long id);
 
     Integer calculateTotalLastWName(String lastW);
+
+    List<Client> maxMinClientBalanceX2();
 }

@@ -1,12 +1,12 @@
 package com.example.demo.service;
 
 import com.example.demo.exception.ClientNotFoundException;
-import com.example.demo.exception.PhonesNotFoundException;
 import com.example.demo.model.Client;
 import com.example.demo.repository.ClientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -51,6 +51,36 @@ public class ClientServiceImpl implements ClientService {
         }
 
         return total;
+    }
+
+    @Override
+    public List<Client> maxMinClientBalanceX2() {
+        List<Client> allClients = clientRepository.findAll();
+        ArrayList<Client> clientArrayList = new ArrayList<>();
+        Client maxClient = null;
+        Client minClient = allClients.get(0);
+        int max = 0;
+        int min = allClients.get(0).getBalance();
+
+        for (Client client : allClients) {
+            if (client.getBalance() > max) {
+                maxClient = client;
+                max = client.getBalance();
+            }
+
+            if (client.getBalance() < min) {
+                minClient = client;
+                min = client.getBalance();
+            }
+        }
+
+        maxClient.setBalance(max * 2);
+        minClient.setBalance(min * 2);
+
+        clientArrayList.add(maxClient);
+        clientArrayList.add(minClient);
+
+        return clientArrayList;
     }
 
 }
