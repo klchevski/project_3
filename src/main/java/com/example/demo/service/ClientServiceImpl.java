@@ -7,6 +7,7 @@ import com.example.demo.repository.ClientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -38,4 +39,18 @@ public class ClientServiceImpl implements ClientService {
 
         return found.get();
     }
+
+    @Override
+    public Integer calculateTotalLastWName(String lastW) {
+        List<Client> allClients = clientRepository.findAll();
+        int total = 0;
+        for (Client client : allClients) {
+            if (client.getName().endsWith(lastW)) {
+                total += client.getBalance();
+            }
+        }
+
+        return total;
+    }
+
 }

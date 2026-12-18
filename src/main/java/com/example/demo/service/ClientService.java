@@ -9,4 +9,6 @@ public interface ClientService {
     Client saveClient(Client client);
 
     Client findById(Long id);
+
+    Integer calculateTotalLastWName(String lastW);
 }

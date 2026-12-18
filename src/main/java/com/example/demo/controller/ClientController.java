@@ -25,4 +25,9 @@ public class ClientController {
     Client findById(@RequestParam("id") Long id) {
         return clientService.findById(id);
     }
+
+    @GetMapping("Client/calculateLastWName")
+    Integer calculateLastWName(@RequestParam ("lastW") String lastW  ){
+        return  clientService.calculateTotalLastWName(lastW);
+    }
 }
