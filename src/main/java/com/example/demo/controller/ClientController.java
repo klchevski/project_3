@@ -27,7 +27,12 @@ public class ClientController {
     }
 
     @GetMapping("Client/calculateLastWName")
-    Integer calculateLastWName(@RequestParam ("lastW") String lastW  ){
-        return  clientService.calculateTotalLastWName(lastW);
+    Integer calculateLastWName(@RequestParam("lastW") String lastW) {
+        return clientService.calculateTotalLastWName(lastW);
+    }
+
+    @GetMapping("Client/maxMinX2")
+    List<Client> maxMinX2() {
+        return clientService.maxMinClientBalanceX2();
     }
 }
